@@ -30,6 +30,6 @@ ratio_output_strategy = False
 
 test_path = [test_big_1980,test_big_1981,test_big_1982,test_big_1983,test_big_1984,test_big_1985]
 
-model_name = 'ForestNetGo12'
-model_path = '../code/GuiTest/ForestNetGo12_epo144_viou0.709_tacc0.929_vacc0.9364.pth'
+model_name = 'BWTreeNet'
+model_path = '../code/GuiTest/BWTreeNet_xxxx.pth'
 project_name = 'Test1980'
