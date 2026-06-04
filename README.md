@@ -46,3 +46,13 @@ The comparison of different image luminance(grayscale) adjustment methods:
 Using LE to adjust the luminance of B&W image has a better effect. Compared with other methods, LE has a good enhancement effect in various scenes. In addition, B&WTreeNet also has a good effect on tree cover segmentation of other luminance-adjusted images, and the proposed LE has the best segmentation accuracy.
 
 If you are interested in our tree mapping products throughout Switzerland 40 years ago and 80 years ago, please contact us.
+
+### 2026/06/04
+
+Thanks for your attention. Today we are releasing the parameters for B&TreeNet (see the release of this project). During this period, we have tested a large number of black-and-white remote sensing images and verified the robustness of these network parameters—not only in forest areas but also in urban regions. We believe this work will be helpful for those studying historical tree cover or tree lines.
+
+These weights perform well on 1-meter resolution remote sensing images. However, we are not entirely certain about their effectiveness when images are up-sampled or down-sampled to 1-meter resolution. Please ensure the input images are single-band (1 band) with pixel values ranging from 0 to 255 (uint8).
+
+Later, we will also upload the weights and network for RGB high-resolution image tree cover interpretation, which were trained on the OMA-TCD datasets[1].
+
+[1] Veitch-Michaelis J, Cottam A, Schweizer D, et al. OAM-TCD: A globally diverse dataset of high-resolution tree cover maps[J]. Advances in neural information processing systems, 2024, 37: 49749-49767.
