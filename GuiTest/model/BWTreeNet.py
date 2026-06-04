@@ -66,11 +66,6 @@ class Down_Att(nn.Module):
             nn.BatchNorm2d(out_channels//2),
             nn.ReLU()
         )
-        # self.singleconv = nn.Sequential(
-        #     nn.Conv2d(out_channels, out_channels, 3, padding=1, bias=False),
-        #     nn.BatchNorm2d(out_channels),
-        #     nn.ReLU()
-        # )
         self.doubleconv = ResDoubleConv(
             out_channels, out_channels, mid_channels=out_channels)
 
@@ -80,7 +75,6 @@ class Down_Att(nn.Module):
         x = x_sharp*x_att
         x = torch.cat([x, x_sharp], dim=1)
         x_skip = self.doubleconv(x)
-        # x = self.maxpool(x_skip)
         x = self.avgpool(x_skip)
         return x, x_skip
 
@@ -314,9 +308,7 @@ class BWTreeNet(nn.Module):
         self.bilinear = bilinear
 
         self.down1 = Down_Att(self.n_channels, 64)
-        # self.down2 = Down_Att(64, 128)
         self.down2 = Down_Att(64, 128)
-        # self.down3 = Down_Att(128, 256)
         factor = 2 if bilinear else 1
         self.down3 = Down(128, 256)
         self.down4 = Down(256, 512 // factor)
@@ -346,16 +338,12 @@ class BWTreeNet(nn.Module):
         self.outc = OutConv(32, n_class)
 
     def forward(self, x):
-        # x_ori = torch.cat([x,x],dim = 1)
-        # x_ori = torch.cat([x_ori,x],dim = 1)
-        # x_ori = x
         x = 255-x
         x_11 = x
         x_a2 = self.avgpool2(x)
         x_a4 = self.avgpool3(x_a2)
 
         x_m2 = self.maxpool2(x)
-        # x_m4 = self.maxpool3(x_m2)
 
         x1, x_s1 = self.down1(x, x_11)
 
@@ -365,13 +353,10 @@ class BWTreeNet(nn.Module):
         x5 = self.down5(x4)
 
         x = self.up1(x5, x4)
-
         x = self.se1(x)
 
         x = self.up2(x, x3)
         x = self.se2(x)
-
-        # print('x2', x2.shape)
         x2 = self.sharp3(x_a4, x2)
 
         x = self.up3(x, x2)
@@ -382,11 +367,6 @@ class BWTreeNet(nn.Module):
         x = self.up4(x, x1)
         x = self.se4(x)
 
-        # x_o = self.sharp5(x_11, x_s1)
-
-        # print('x1', x_s1.shape)
-        # print('x1',x_o.shape)
-        # print('x1', x.shape)
         x = self.up5(x, x_s1)
         logits = self.outc(x)
         return logits
@@ -397,16 +377,11 @@ if __name__ == '__main__':
 
     os.environ['CUDA_VISIBLE_DEVICES'] = '1'
     model = BWTreeNet(2).cuda()
-    # model.apply(weights_init)
     for i in range(1):
 
         x = torch.randn((1, 1, 1000, 1000)).cuda()
-
-        # for i in range(10):
-        #     y0 = model(x)
-        # print(y0)
         y0 = model(x)
-        # print(y0.shape)
+        print(y0.shape)
     flops, params = profile(model, inputs=(x,))
     macs, params = clever_format([flops, params], '%.4f')
     print(flops, params)
